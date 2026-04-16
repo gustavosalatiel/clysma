@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>CLYSMA — Campeão. Treinador. Método.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Syne:wght@400;500;600;700;800&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --gold:#C8A84B; --gold-b:#E8C96A;
+      --ink:#060606; --ink2:#0E0E0E; --ink3:#161616;
+      --ash:#555; --silver:#AAA; --white:#FFF;
+      --r:6px; --ease:cubic-bezier(.25,.1,.25,1);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Barlow',sans-serif;background:var(--ink);color:var(--silver);overflow-x:hidden;cursor:none;}
+    img{display:block;max-width:100%;height:auto;}
+    a{text-decoration:none;color:inherit;}
+    ::-webkit-scrollbar{width:3px;}
+    ::-webkit-scrollbar-track{background:var(--ink);}
+    ::-webkit-scrollbar-thumb{background:var(--gold);}
+
+    /* grain */
+    body::after{content:'';pointer-events:none;position:fixed;inset:0;z-index:9999;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+      opacity:.6;mix-blend-mode:overlay;}
+
+    /* cursor */
+    #cursor{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .25s var(--ease),height .25s var(--ease),opacity .25s;mix-blend-mode:difference;}
+    #cursor.expand{width:36px;height:36px;opacity:.6;}
+
+    /* ── NAV ── */
+    nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:22px 60px;transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent;}
+    nav.scrolled{background:rgba(6,6,6,.92);backdrop-filter:blur(20px);padding:14px 60px;border-color:rgba(200,168,75,.08);}
+    .nav-logo{font-family:'Anton SC',sans-serif;font-size:1.5rem;letter-spacing:6px;color:var(--gold);}
+    .nav-logo em{color:var(--white);font-style:normal;}
+    .nav-links{display:flex;gap:36px;list-style:none;}
+    .nav-links a{font-family:'Syne',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.35);transition:color .25s;}
+    .nav-links a:hover{color:var(--gold);}
+    .nav-pill{background:var(--gold);color:var(--ink)!important;padding:9px 22px;border-radius:2px;font-weight:800!important;transition:background .2s,box-shadow .2s!important;}
+    .nav-pill:hover{background:var(--gold-b)!important;box-shadow:0 0 28px rgba(200,168,75,.4)!important;}
+
+    /* hamburger */
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--silver);border-radius:2px;transition:transform .3s,opacity .3s,background .3s;}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--gold);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--gold);}
+    .nav-drawer{display:none;position:fixed;inset:0;z-index:800;background:rgba(6,6,6,.97);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:32px;opacity:0;pointer-events:none;transition:opacity .35s;}
+    .nav-drawer.open{opacity:1;pointer-events:all;}
+    .nav-drawer a{font-family:'Anton SC',sans-serif;font-size:2.2rem;letter-spacing:4px;color:rgba(255,255,255,.35);transition:color .2s;}
+    .nav-drawer a:hover{color:var(--gold);}
+    .drawer-cta{background:var(--gold);color:var(--ink)!important;padding:14px 36px;border-radius:2px;font-size:1.4rem!important;}
+    .drawer-close{position:absolute;top:24px;right:24px;font-size:2rem;color:#333;background:none;border:none;cursor:pointer;font-family:'Syne',sans-serif;}
+
+    /* ── HERO ── */
+    #hero{position:relative;height:100svh;min-height:680px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;}
+    .hero-left{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;padding:0 56px 72px;background:linear-gradient(135deg,var(--ink) 0%,#0C0B04 100%);}
+    .hero-left::after{content:'';position:absolute;top:0;right:-60px;bottom:0;width:120px;background:inherit;clip-path:polygon(0 0,50% 0,100% 100%,0 100%);z-index:2;}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;}
+    .hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--gold);}
+    .hero-title{font-family:'Anton SC',sans-serif;font-size:clamp(5rem,9vw,9.5rem);line-height:.88;letter-spacing:2px;color:var(--white);margin-bottom:6px;}
+    .hero-title .stroke{-webkit-text-stroke:2px var(--gold);color:transparent;display:block;}
+    .hero-tagline{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--ash);margin-bottom:28px;}
+    .hero-tagline span{color:var(--gold);}
+    .hero-desc{max-width:400px;font-size:.97rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.85;margin-bottom:36px;}
+    .hero-desc strong{color:rgba(255,255,255,.85);font-weight:500;}
+    .hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+    .btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);padding:14px 30px;border-radius:2px;font-family:'Syne',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:background .2s,transform .2s,box-shadow .3s;}
+    .btn-primary:hover{background:var(--gold-b);transform:translateY(-2px);box-shadow:0 10px 30px rgba(200,168,75,.35);}
+    .btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);padding:14px 28px;border-radius:2px;font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:border-color .2s,color .2s,transform .2s;}
+    .btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+    .hero-stats{display:flex;gap:36px;margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap;}
+    .hs{display:flex;flex-direction:column;gap:3px;}
+    .hs-n{font-family:'Anton SC',sans-serif;font-size:2.2rem;letter-spacing:2px;color:var(--gold);line-height:1;}
+    .hs-l{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#333;}
+    .hero-right{position:relative;overflow:hidden;}
+    .hero-right img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(.75) contrast(1.1) saturate(1.15);transition:transform 8s linear;}
+    #hero:hover .hero-right img{transform:scale(1.04);}
+    .hero-right::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to right,var(--ink) 0%,transparent 20%);}
+    .hero-right::after{content:'';position:absolute;bottom:0;left:0;right:0;height:200px;z-index:1;background:linear-gradient(to top,var(--ink),transparent);}
+    .hero-photo-label{position:absolute;top:50%;right:24px;z-index:2;transform:translateY(-50%) rotate(90deg);transform-origin:center;font-family:'Syne',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.2);white-space:nowrap;}
+    .hero-scroll{position:absolute;bottom:32px;left:56px;z-index:5;display:flex;align-items:center;gap:14px;}
+    .scroll-line{width:48px;height:1px;background:linear-gradient(to right,var(--gold),transparent);}
+    .scroll-label{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#333;animation:bob 2.4s ease-in-out infinite;}
+    @keyframes bob{0%,100%{transform:translateY(0);opacity:.5;}50%{transform:translateY(5px);opacity:1;}}
+
+    /* ── TICKER ── */
+    .ticker-wrap{background:var(--gold);padding:13px 0;overflow:hidden;white-space:nowrap;}
+    .ticker-track{display:inline-flex;animation:tickerRoll 30s linear infinite;}
+    .ticker-track:hover{animation-play-state:paused;}
+    .t-item{display:inline-flex;align-items:center;gap:20px;font-family:'Anton SC',sans-serif;font-size:.82rem;letter-spacing:4px;color:var(--ink);padding:0 24px;}
+    .t-sep{color:rgba(6,6,6,.3);font-size:1.1rem;}
+    @keyframes tickerRoll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+    /* ── COMMONS ── */
+    .sec{padding:110px 60px;}
+    .inner{max-width:1240px;margin:0 auto;}
+    .eyebrow{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+    .eyebrow::before{content:'';display:block;width:20px;height:1px;background:var(--gold);flex-shrink:0;}
+    .h2{font-family:'Anton SC',sans-serif;font-size:clamp(2.6rem,5vw,4.8rem);line-height:.92;letter-spacing:2px;color:var(--white);}
+    .h2 .g{color:var(--gold);}
+    .h2 .outline{-webkit-text-stroke:1.5px var(--white);color:transparent;}
+    .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+
+    /* ── SOBRE ── */
+    #sobre{background:var(--ink2);}
+    .sobre-grid{display:grid;grid-template-columns:48% 1fr;gap:72px;align-items:start;}
+    .sobre-photo-col{position:relative;}
+    .sobre-main-img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:var(--r);filter:brightness(.85) contrast(1.1);}
+    .sobre-badge{position:absolute;bottom:-18px;right:-18px;background:var(--gold);padding:18px 22px;border-radius:var(--r);box-shadow:0 20px 50px rgba(0,0,0,.6);}
+    .sobre-badge p{font-family:'Anton SC',sans-serif;font-size:1.7rem;letter-spacing:2px;color:var(--ink);line-height:1;}
+    .sobre-badge span{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(6,6,6,.55);}
+    .sobre-text-col{padding-top:12px;}
+    .sobre-text-col .body{font-size:.97rem;font-weight:300;color:rgba(255,255,255,.45);line-height:1.9;margin-top:20px;}
+    .sobre-text-col .body strong{color:rgba(255,255,255,.82);font-weight:500;}
+    .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;}
+    .pill{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:1px solid rgba(200,168,75,.25);color:var(--gold);padding:6px 14px;border-radius:30px;}
+
+    /* evolution strip */
+    .evo{grid-column:1/-1;margin-top:64px;position:relative;border-radius:var(--r);overflow:hidden;}
+    .evo img{width:100%;aspect-ratio:21/8;object-fit:cover;object-position:center 25%;filter:brightness(.65) contrast(1.15) saturate(1.1);}
+    .evo-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(6,6,6,.88) 0%,rgba(6,6,6,.2) 40%,rgba(6,6,6,.2) 60%,rgba(6,6,6,.88) 100%);display:flex;align-items:flex-end;padding:36px 48px;}
+    .evo-text{display:flex;justify-content:space-between;align-items:flex-end;width:100%;}
+    .evo-side p{font-family:'Anton SC',sans-serif;font-size:2rem;letter-spacing:3px;color:var(--white);line-height:1;}
+    .evo-side span{font-family:'Syne',sans-serif;font-size:.58rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#444;}
+    .evo-arrow{font-family:'Anton SC',sans-serif;font-size:2.5rem;color:var(--gold);}
+
+    /* ── SOBRE CTA STRIP ── */
+    .cta-strip{background:var(--gold);padding:52px 60px;}
+    .cta-strip-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+    .cta-strip-text p{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(6,6,6,.5);margin-bottom:6px;}
+    .cta-strip-text h3{font-family:'Anton SC',sans-serif;font-size:clamp(1.6rem,3vw,2.6rem);letter-spacing:2px;color:var(--ink);line-height:1;}
+    .btn-dark{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--gold);padding:15px 32px;border-radius:2px;font-family:'Syne',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;transition:background .2s,transform .2s;}
+    .btn-dark:hover{background:#111;transform:translateY(-2px);}
+
+    /* ── MANIFESTO ── */
+    .manifesto{background:var(--ink);padding:80px 60px;border-top:1px solid rgba(200,168,75,.06);border-bottom:1px solid rgba(200,168,75,.06);}
+    .manifesto-inner{max-width:900px;margin:0 auto;text-align:center;}
+    .manifesto blockquote{font-family:'Anton SC',sans-serif;font-size:clamp(2rem,4.5vw,4rem);line-height:1.05;letter-spacing:2px;color:var(--white);}
+    .manifesto blockquote em{color:var(--gold);font-style:normal;}
+    .manifesto cite{display:block;margin-top:20px;font-family:'Syne',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#333;}
+
+    /* ── SERVIÇOS ── */
+    #servicos{background:var(--ink3);}
+    .srv-head{margin-bottom:56px;}
+    .srv-head .desc{max-width:460px;margin-top:16px;font-size:.92rem;font-weight:300;color:rgba(255,255,255,.3);line-height:1.8;}
+    .srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.04);border-radius:var(--r);overflow:hidden;}
+    .srv-card{background:var(--ink3);padding:44px 36px;position:relative;overflow:hidden;transition:background .3s;}
+    .srv-card:hover{background:var(--ink2);}
+    .srv-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);}
+    .srv-card:hover::before,.srv-card.featured::before{transform:scaleX(1);}
+    .srv-num{font-family:'Anton SC',sans-serif;font-size:4rem;letter-spacing:2px;color:rgba(200,168,75,.06);position:absolute;top:20px;right:20px;line-height:1;pointer-events:none;}
+    .srv-icon{font-size:1.8rem;margin-bottom:18px;}
+    .srv-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--white);margin-bottom:8px;}
+    .srv-desc{font-size:.86rem;font-weight:300;color:rgba(255,255,255,.35);line-height:1.75;margin-bottom:24px;}
+    .srv-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+    .srv-list li{font-size:.82rem;font-weight:300;color:#666;display:flex;align-items:center;gap:9px;}
+    .srv-list li::before{content:'—';color:var(--gold);font-weight:700;}
+    .srv-hot{position:absolute;top:18px;left:36px;font-family:'Syne',sans-serif;font-size:.55rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:3px 8px;border-radius:1px;}
+    .srv-cta-row{margin-top:48px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+    .srv-cta-row p{font-size:.88rem;font-weight:300;color:rgba(255,255,255,.3);max-width:360px;line-height:1.6;}
+
+    /* ── CONQUISTAS ── */
+    #conquistas{background:var(--ink);padding:110px 0;}
+    .conq-head{padding:0 60px;margin-bottom:56px;}
+    /* grid com aspect-ratio nos filhos — sem altura fixa */
+    .conq-scroll{display:grid;grid-template-columns:2fr 1.2fr 1.2fr;grid-template-rows:auto auto;gap:8px;padding:0 60px;}
+    .conq-cell{position:relative;overflow:hidden;border-radius:4px;cursor:pointer;}
+    .conq-cell:nth-child(1){grid-row:1/3;}
+    /* aspect-ratio garante que a imagem não seja cortada */
+    .conq-cell img{width:100%;height:100%;min-height:220px;object-fit:cover;object-position:center top;filter:brightness(.7) contrast(1.12) saturate(1.1);transition:transform .6s var(--ease),filter .6s;display:block;}
+    .conq-cell:nth-child(1) img{min-height:480px;object-position:center 20%;}
+    .conq-cell:hover img{transform:scale(1.05);filter:brightness(.55) contrast(1.2) saturate(1.2);}
+    .conq-cell::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,6,.9) 0%,transparent 55%);}
+    .conq-cap{position:absolute;bottom:0;left:0;right:0;padding:22px 18px 16px;z-index:2;}
+    .conq-cap-title{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--white);display:block;margin-bottom:3px;}
+    .conq-cap-sub{font-family:'Syne',sans-serif;font-size:.58rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);}
+    .conq-cell:nth-child(1) .big-num{position:absolute;top:24px;left:24px;z-index:2;font-family:'Anton SC',sans-serif;font-size:7rem;letter-spacing:2px;color:rgba(200,168,75,.1);line-height:1;pointer-events:none;}
+
+    /* conquistas CTA */
+    .conq-cta{padding:56px 60px 0;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+    .conq-cta p{font-size:.9rem;font-weight:300;color:rgba(255,255,255,.3);max-width:420px;line-height:1.65;}
+    .conq-cta p strong{color:rgba(255,255,255,.7);font-weight:500;}
+
+    /* ── TRANSFORMAÇÕES ── */
+    #transformacoes{background:var(--ink2);}
+    .trans-head{margin-bottom:52px;}
+    .trans-head .desc{max-width:480px;margin-top:14px;font-size:.9rem;font-weight:300;color:rgba(255,255,255,.3);line-height:1.8;}
+
+    /* bento — usando aspect-ratio para não cortar imagens */
+    .trans-bento{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+    .tb{position:relative;overflow:hidden;border-radius:4px;cursor:pointer;aspect-ratio:1;}
+    .tb img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(.75) saturate(1.05);transition:transform .5s var(--ease),filter .4s;}
+    .tb:hover img{transform:scale(1.07);filter:brightness(.55);}
+    .tb::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,6,.82) 0%,transparent 55%);}
+    .tb-label{position:absolute;bottom:0;left:0;right:0;padding:14px 14px;z-index:2;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;}
+    .tb:hover .tb-label{opacity:1;transform:translateY(0);}
+    .tb-tag{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:3px 8px;border-radius:1px;}
+    .trans-cta-wrap{margin-top:52px;background:var(--ink3);border:1px solid rgba(200,168,75,.1);border-radius:var(--r);padding:40px 44px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+    .trans-cta-text p{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+    .trans-cta-text h3{font-family:'Anton SC',sans-serif;font-size:clamp(1.4rem,2.5vw,2rem);letter-spacing:2px;color:var(--white);line-height:1.05;}
+
+    /* ── URGENCY STRIP ── */
+    .urgency{background:var(--ink3);border-top:1px solid rgba(200,168,75,.08);border-bottom:1px solid rgba(200,168,75,.08);padding:60px;}
+    .urgency-inner{max-width:800px;margin:0 auto;text-align:center;}
+    .urgency-label{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:14px;}
+    .urgency-title{font-family:'Anton SC',sans-serif;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:2px;color:var(--white);line-height:1.05;margin-bottom:16px;}
+    .urgency-title em{color:var(--gold);font-style:normal;}
+    .urgency-body{font-size:.95rem;font-weight:300;color:rgba(255,255,255,.35);line-height:1.8;max-width:560px;margin:0 auto 36px;}
+    .urgency-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+    /* ── CONTATO ── */
+    #contato{position:relative;min-height:80vh;display:flex;align-items:center;overflow:hidden;}
+    .contato-bg{position:absolute;inset:0;background:url('clysma_559894872_18528792106015640_92548593891890051_n.jpg') center 25%/cover no-repeat;filter:brightness(.25) contrast(1.2) saturate(.6);}
+    .contato-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,6,6,.96) 0%,rgba(6,6,6,.65) 60%,rgba(6,6,6,.4) 100%);}
+    .contato-inner{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:110px 60px;width:100%;}
+    .contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+    .contato-left .h2{margin-bottom:18px;}
+    .contato-left > p{font-size:.97rem;font-weight:300;color:rgba(255,255,255,.4);line-height:1.85;margin-bottom:32px;}
+    .contact-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+    .btn-wa{display:inline-flex;align-items:center;gap:12px;background:#25D366;color:var(--white);padding:15px 32px;border-radius:2px;font-family:'Syne',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:background .2s,transform .2s,box-shadow .3s;}
+    .btn-wa:hover{background:#1fbd5a;transform:translateY(-2px);box-shadow:0 12px 32px rgba(37,211,102,.3);}
+    .btn-ig{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#f77737);color:var(--white);padding:15px 32px;border-radius:2px;font-family:'Syne',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:opacity .2s,transform .2s,box-shadow .3s;}
+    .btn-ig:hover{opacity:.85;transform:translateY(-2px);box-shadow:0 12px 32px rgba(253,29,29,.3);}
+    .contact-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .cd{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid rgba(255,255,255,.05);border-radius:var(--r);background:rgba(255,255,255,.02);transition:border-color .25s,background .25s,transform .25s;}
+    .cd.cd-link{cursor:pointer;text-decoration:none;}
+    .cd.cd-link:hover{border-color:rgba(200,168,75,.25);background:rgba(200,168,75,.04);transform:translateY(-2px);}
+    .cd.cd-wa:hover{border-color:rgba(37,211,102,.3);background:rgba(37,211,102,.05);}
+    .cd.cd-ig:hover{border-color:rgba(253,29,29,.3);background:rgba(253,29,29,.04);}
+    .cd-icon-wrap{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(200,168,75,.08);border:1px solid rgba(200,168,75,.12);}
+    .cd.cd-wa .cd-icon-wrap{background:rgba(37,211,102,.08);border-color:rgba(37,211,102,.15);}
+    .cd.cd-ig .cd-icon-wrap{background:rgba(253,29,29,.06);border-color:rgba(253,29,29,.12);}
+    .cd-icon-wrap svg{width:18px;height:18px;}
+    .cd-lbl{font-family:'Syne',sans-serif;font-size:.52rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#333;display:block;margin-bottom:3px;}
+    .cd-val{font-size:.88rem;font-weight:500;color:rgba(255,255,255,.65);line-height:1.2;}
+    .cd.cd-full{grid-column:1/-1;}
+    .contato-right{border-left:2px solid rgba(200,168,75,.15);padding-left:56px;}
+    .pull-quote{font-family:'Anton SC',sans-serif;font-size:clamp(1.8rem,3.2vw,3rem);line-height:1.05;letter-spacing:2px;color:var(--white);margin-bottom:24px;}
+    .pull-quote em{color:var(--gold);font-style:normal;}
+    .pull-attr{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#333;}
+
+    /* ── FOOTER ── */
+    footer{background:#030303;border-top:1px solid rgba(200,168,75,.06);padding:28px 60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+    .ft-logo{font-family:'Anton SC',sans-serif;font-size:1.3rem;letter-spacing:5px;color:var(--gold);}
+    .ft-logo em{color:rgba(255,255,255,.25);font-style:normal;}
+    footer small{font-family:'Syne',sans-serif;font-size:.58rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#222;}
+    .ft-socials{display:flex;gap:20px;}
+    .ft-socials a{font-family:'Syne',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2A2A2A;transition:color .2s;}
+    .ft-socials a:hover{color:var(--gold);}
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+
+    /* ── TABLET 1024px ── */
+    @media(max-width:1024px){
+      nav{padding:18px 32px;}
+      nav.scrolled{padding:14px 32px;}
+      .nav-links{display:none;}
+      .hamburger{display:flex;}
+      .nav-drawer{display:flex;}
+
+      /* hero */
+      #hero{grid-template-columns:1fr;background:url('clysma_589557741_18541787830015640_7758169477435837891_n.jpg') center top/cover no-repeat;}
+      .hero-right{display:none;}
+      .hero-left{background:linear-gradient(to right,rgba(6,6,6,.95) 0%,rgba(6,6,6,.7) 100%);padding:140px 40px 80px;min-height:100svh;}
+      .hero-left::after{display:none;}
+      .hero-desc{max-width:520px;}
+      .hero-stats{gap:24px;}
+
+      /* sobre */
+      .sobre-grid{grid-template-columns:1fr;gap:48px;}
+      .sobre-main-img{aspect-ratio:4/3;}
+      .sobre-badge{bottom:-14px;right:-8px;padding:14px 18px;}
+      .sobre-badge p{font-size:1.4rem;}
+      .evo img{aspect-ratio:16/6;}
+
+      /* cta strip */
+      .cta-strip{padding:44px 32px;}
+      .cta-strip-inner{flex-direction:column;align-items:flex-start;gap:20px;}
+
+      /* manifesto */
+      .manifesto{padding:60px 40px;}
+
+      /* serviços */
+      .srv-grid{grid-template-columns:1fr 1fr;gap:1px;}
+
+      /* conquistas */
+      #conquistas{padding:80px 0;}
+      .conq-head{padding:0 32px;margin-bottom:40px;}
+      .conq-scroll{grid-template-columns:1fr 1fr;grid-template-rows:auto;padding:0 32px;}
+      .conq-cell:nth-child(1){grid-row:auto;}
+      .conq-cell img{min-height:200px;}
+      .conq-cell:nth-child(1) img{min-height:200px;}
+      .conq-cta{padding:40px 32px 0;}
+
+      /* transformações — 2 colunas, aspect-ratio preservado */
+      .trans-bento{grid-template-columns:1fr 1fr;}
+
+      /* urgency */
+      .urgency{padding:56px 40px;}
+
+      /* contato */
+      .contato-inner{padding:80px 40px;}
+      .contato-grid{grid-template-columns:1fr;gap:48px;}
+      .contato-right{border-left:none;padding-left:0;border-top:1px solid rgba(200,168,75,.12);padding-top:36px;}
+
+      /* footer */
+      footer{padding:28px 32px;}
+    }
+
+    /* ── MOBILE 700px ── */
+    @media(max-width:700px){
+      /* global */
+      .sec{padding:72px 20px;}
+      body{cursor:auto;}
+      #cursor{display:none;}
+
+      /* nav */
+      nav{padding:16px 20px;}
+      nav.scrolled{padding:12px 20px;}
+
+      /* hero */
+      .hero-left{padding:110px 20px 64px;}
+      .hero-title{font-size:clamp(3.8rem,16vw,5.5rem);}
+      .hero-desc{font-size:.9rem;max-width:100%;}
+      .hero-actions{flex-direction:column;align-items:stretch;}
+      .btn-primary,.btn-ghost{width:100%;justify-content:center;padding:16px 20px;}
+      .hero-stats{gap:18px;}
+      .hs-n{font-size:1.8rem;}
+      .hero-scroll{left:20px;}
+
+      /* sobre */
+      .sobre-main-img{aspect-ratio:3/4;}
+      .sobre-badge{position:static;margin-top:20px;border-radius:var(--r);}
+      .evo img{aspect-ratio:4/3;}
+      .evo-overlay{padding:20px;}
+      .evo-text{flex-direction:column;gap:8px;align-items:flex-start;}
+      .evo-side:last-child{text-align:left;}
+      .evo-arrow{font-size:1.5rem;}
+      .evo-side p{font-size:1.4rem;}
+
+      /* cta strip */
+      .cta-strip{padding:40px 20px;}
+      .cta-strip-inner{flex-direction:column;align-items:flex-start;gap:20px;}
+      .btn-dark{width:100%;justify-content:center;}
+
+      /* manifesto */
+      .manifesto{padding:56px 20px;}
+
+      /* serviços */
+      .srv-grid{grid-template-columns:1fr;}
+      .srv-card{padding:32px 24px;}
+      .srv-cta-row{flex-direction:column;align-items:flex-start;}
+
+      /* conquistas */
+      #conquistas{padding:72px 0;}
+      .conq-head{padding:0 20px;margin-bottom:32px;}
+      .conq-scroll{grid-template-columns:1fr;padding:0 20px;gap:10px;}
+      .conq-cell img,.conq-cell:nth-child(1) img{min-height:0;height:auto;aspect-ratio:4/3;}
+      .conq-cta{padding:36px 20px 0;flex-direction:column;align-items:flex-start;}
+
+      /* transformações — 1 coluna no mobile pequeno: mantém aspecto */
+      .trans-bento{grid-template-columns:1fr 1fr;gap:6px;}
+      .tb{aspect-ratio:1;}
+      /* labels sempre visíveis no mobile */
+      .tb-label{opacity:1!important;transform:translateY(0)!important;}
+      .trans-cta-wrap{padding:28px 24px;flex-direction:column;align-items:flex-start;}
+
+      /* urgency */
+      .urgency{padding:56px 20px;}
+      .urgency-btns{flex-direction:column;align-items:center;}
+      .urgency-btns .btn-primary,.urgency-btns .btn-ghost{width:100%;max-width:360px;justify-content:center;}
+
+      /* contato */
+      .contato-inner{padding:72px 20px;}
+      .contact-btns{flex-direction:column;}
+      .btn-wa,.btn-ig{width:100%;justify-content:center;}
+      .contact-details{grid-template-columns:1fr;}
+
+      /* footer */
+      footer{padding:24px 20px;flex-direction:column;text-align:center;gap:12px;}
+      .ft-socials{justify-content:center;}
+
+      /* ticker */
+      .t-item{font-size:.72rem;padding:0 14px;}
+    }
+
+    /* ── SMALL MOBILE 400px ── */
+    @media(max-width:400px){
+      .hero-title{font-size:clamp(3rem,14vw,4rem);}
+      .h2{font-size:clamp(2rem,9vw,2.6rem);}
+      .trans-bento{grid-template-columns:1fr;}
+      .tb{aspect-ratio:4/3;}
+      .manifesto blockquote{font-size:clamp(1.5rem,7vw,2rem);}
+      .urgency-title{font-size:clamp(1.6rem,8vw,2.4rem);}
+    }
+  </style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">CLYSMA<em> PERSONAL</em></a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#conquistas">Conquistas</a></li>
+    <li><a href="#transformacoes">Resultados</a></li>
+    <li><a href="#contato" class="nav-pill">Falar Agora</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="nav-drawer" id="navDrawer">
+  <button class="drawer-close" id="drawerClose">✕</button>
+  <a href="#sobre"          onclick="closeDrawer()">Sobre</a>
+  <a href="#servicos"       onclick="closeDrawer()">Serviços</a>
+  <a href="#conquistas"     onclick="closeDrawer()">Conquistas</a>
+  <a href="#transformacoes" onclick="closeDrawer()">Resultados</a>
+  <a href="#contato"        onclick="closeDrawer()" class="drawer-cta">Falar Agora</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Campeão Overall Classic Physique 2025 · King Classic RO</div>
+    <h1 class="hero-title">CLYSMA<span class="stroke">PERSONAL</span></h1>
+    <p class="hero-tagline">Atleta · Treinador · <span>#TEAMCLYSMA 🦖</span></p>
+    <p class="hero-desc">
+      A maioria das pessoas fica meses na academia <strong>sem resultado nenhum.</strong>
+      O problema não é falta de esforço — é falta de método.
+      Com um campeão nacional te guiando, cada treino conta de verdade.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.link/g5za6g" target="_blank" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Quero meu resultado
+      </a>
+      <a href="#conquistas" class="btn-ghost">Ver conquistas →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><span class="hs-n" data-count="20">0</span><span class="hs-l">Mil seguidores</span></div>
+      <div class="hs"><span class="hs-n" data-count="787">0</span><span class="hs-l">Posts publicados</span></div>
+      <div class="hs"><span class="hs-n" data-count="100">0</span><span class="hs-l">Alunos transformados</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="clysma_589557741_18541787830015640_7758169477435837891_n.jpg" alt="Clysma celebrando vitória no King Classic 2025"/>
+    <span class="hero-photo-label">KING CLASSIC RO · OVERALL CHAMPION 2025</span>
+  </div>
+  <div class="hero-scroll"><span class="scroll-line"></span><span class="scroll-label">Scroll</span></div>
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="t-item">#TEAMCLYSMA <span class="t-sep">🦖</span></span>
+    <span class="t-item">DISCIPLINA. FOCO. RESULTADO. <span class="t-sep">🦖</span></span>
+    <span class="t-item">CAMPEÃO OVERALL 2025 <span class="t-sep">🦖</span></span>
+    <span class="t-item">RIO BRANCO — ACRE <span class="t-sep">🦖</span></span>
+    <span class="t-item">SEM ATALHOS. SEM DESCULPAS. <span class="t-sep">🦖</span></span>
+    <span class="t-item">ASSESSORIA ONLINE E PRESENCIAL <span class="t-sep">🦖</span></span>
+    <span class="t-item">GRADUADO EM EDUCAÇÃO FÍSICA <span class="t-sep">🦖</span></span>
+    <span class="t-item">#TEAMCLYSMA <span class="t-sep">🦖</span></span>
+    <span class="t-item">DISCIPLINA. FOCO. RESULTADO. <span class="t-sep">🦖</span></span>
+    <span class="t-item">CAMPEÃO OVERALL 2025 <span class="t-sep">🦖</span></span>
+    <span class="t-item">RIO BRANCO — ACRE <span class="t-sep">🦖</span></span>
+    <span class="t-item">SEM ATALHOS. SEM DESCULPAS. <span class="t-sep">🦖</span></span>
+    <span class="t-item">ASSESSORIA ONLINE E PRESENCIAL <span class="t-sep">🦖</span></span>
+    <span class="t-item">GRADUADO EM EDUCAÇÃO FÍSICA <span class="t-sep">🦖</span></span>
+  </div>
+</div>
+
+<!-- ══ SOBRE ══ -->
+<section id="sobre" class="sec">
+  <div class="inner">
+    <div class="sobre-grid">
+      <div class="sobre-photo-col reveal">
+        <img class="sobre-main-img" src="clysma_589179204_18541190134015640_1216986805070866160_n.jpg" alt="Clysma Personal na academia"/>
+        <div class="sobre-badge"><p>CAMPEÃO</p><span>Overall Classic Physique 2025</span></div>
+      </div>
+      <div class="sobre-text-col reveal">
+        <span class="eyebrow">Sobre</span>
+        <h2 class="h2">VOCÊ MERECE UM TREINADOR QUE <span class="g">JÁ FEZ.</span></h2>
+        <p class="body">
+          Qualquer um pode te dar uma planilha. Mas só quem <strong>subiu ao palco, venceu e sabe o custo de cada conquista</strong> pode te guiar de verdade.
+        </p>
+        <p class="body">
+          Sou <strong>Clysma</strong> — personal trainer com <strong>Bacharel em Educação Física</strong> e Campeão Overall Classic Physique 2025 pelo King Classic RO. Uso nos meus alunos exatamente o mesmo protocolo que me levou ao topo. <strong>Zero achismo, 100% método.</strong>
+        </p>
+        <p class="body">
+          Baseado em <strong>Rio Branco, Acre</strong>. Atendo presencialmente e online para todo o Brasil. O <strong>#TEAMCLYSMA</strong> tem um lugar reservado pra você — se você quiser de verdade.
+        </p>
+        <div class="pill-row">
+          <span class="pill">🎓 Bacharel em E.F</span>
+          <span class="pill">🏆 Overall 2025</span>
+          <span class="pill">💪 Classic Physique</span>
+          <span class="pill">📍 Rio Branco – AC</span>
+          <span class="pill">🦖 #TEAMCLYSMA</span>
+          <span class="pill">✅ Verificado</span>
+        </div>
+      </div>
+      <div class="evo reveal">
+        <img src="clysma_472716985_18477427912015640_5914050233897792495_n.jpg" alt="Clysma — jornada antes e depois"/>
+        <div class="evo-overlay">
+          <div class="evo-text">
+            <div class="evo-side"><span>Início da jornada</span><p>ANTES</p></div>
+            <div class="evo-arrow">→</div>
+            <div class="evo-side" style="text-align:right"><span>Campeão Overall 2025</span><p>AGORA</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA STRIP #1 — após sobre ── -->
+<div class="cta-strip">
+  <div class="cta-strip-inner">
+    <div class="cta-strip-text">
+      <p>Vagas limitadas — assessoria online e presencial</p>
+      <h3>PRONTO PRA PARAR DE IMPROVISAR<br>E COMEÇAR A EVOLUIR?</h3>
+    </div>
+    <a href="https://wa.link/g5za6g" target="_blank" class="btn-dark">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Falar no WhatsApp agora
+    </a>
+  </div>
+</div>
+
+<!-- ── MANIFESTO ── -->
+<div class="manifesto">
+  <div class="manifesto-inner reveal">
+    <blockquote>O CORPO QUE VOCÊ QUER EXIGE O <em>TREINADOR CERTO.</em></blockquote>
+    <cite>— Clysma Personal · Campeão Overall 2025 · #TEAMCLYSMA</cite>
+  </div>
+</div>
+
+<!-- ══ SERVIÇOS ══ -->
+<section id="servicos" class="sec">
+  <div class="inner">
+    <div class="srv-head reveal">
+      <span class="eyebrow">Como posso te ajudar</span>
+      <h2 class="h2">ESCOLHA O SEU <span class="outline">CAMINHO</span></h2>
+      <p class="desc">Não importa onde você está — seja para emagrecer, ganhar massa, recuperar a saúde ou subir ao palco, tenho o plano exato para levar você ao próximo nível.</p>
+    </div>
+    <div class="srv-grid reveal">
+      <div class="srv-card featured">
+        <span class="srv-hot">Mais procurado</span>
+        <span class="srv-num">01</span>
+        <div class="srv-icon">💻</div>
+        <p class="srv-name">Assessoria Online</p>
+        <p class="srv-desc">Para quem quer resultado sem precisar sair de casa. Treino personalizado, acompanhamento direto e evolução que você consegue ver semana a semana.</p>
+        <ul class="srv-list">
+          <li>Planilha de treino 100% personalizada</li>
+          <li>Suporte pelo WhatsApp 6x/semana</li>
+          <li>Revisão e progressão de cargas</li>
+          <li>Orientação nutricional de base</li>
+          <li>Análise de vídeos de execução</li>
+        </ul>
+      </div>
+      <div class="srv-card">
+        <span class="srv-num">02</span>
+        <div class="srv-icon">🏋🏻</div>
+        <p class="srv-name">Personal Presencial</p>
+        <p class="srv-desc">Treino ao vivo, supervisão total e a intensidade de uma sessão com um campeão. Para quem está em Rio Branco e quer o máximo de cada minuto na academia.</p>
+        <ul class="srv-list">
+          <li>Sessões presenciais com supervisão</li>
+          <li>Correção técnica em tempo real</li>
+          <li>Periodização científica adaptada</li>
+          <li>Avaliação física e metas claras</li>
+        </ul>
+      </div>
+      <div class="srv-card">
+        <span class="srv-num">03</span>
+        <div class="srv-icon">🏆</div>
+        <p class="srv-name">Prep para Competição</p>
+        <p class="srv-desc">Sabe quem pode te preparar melhor pro palco? Quem já subiu, competiu e saiu campeão. Metodologia completa de quem viveu cada fase por dentro.</p>
+        <ul class="srv-list">
+          <li>Protocolo pré-contest detalhado</li>
+          <li>Treinamento de posing profissional</li>
+          <li>Estratégia completa de peak week</li>
+          <li>Acompanhamento até o dia da prova</li>
+        </ul>
+      </div>
+    </div>
+    <div class="srv-cta-row reveal">
+      <p>Não sabe qual plano é o ideal pra você? <strong style="color:rgba(255,255,255,.6)">Me chama no WhatsApp e eu te indico o melhor caminho.</strong></p>
+      <a href="https://wa.link/g5za6g" target="_blank" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Tirar dúvidas agora
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONQUISTAS ══ -->
+<section id="conquistas">
+  <div class="conq-head inner reveal">
+    <span class="eyebrow">Palco &amp; Troféus</span>
+    <h2 class="h2">MINHAS <span class="g">CONQUISTAS</span></h2>
+  </div>
+  <div class="conq-scroll reveal">
+    <div class="conq-cell">
+      <span class="big-num">01</span>
+      <img src="clysma_559894872_18528792106015640_92548593891890051_n.jpg" alt="Clysma campeão Overall King Classic 2025"/>
+      <div class="conq-cap"><span class="conq-cap-title">🏆 Campeão Overall Classic Physique</span><span class="conq-cap-sub">King Classic RO · 2025 · Pro Mundo</span></div>
+    </div>
+    <div class="conq-cell">
+      <img src="clysma_561304773_18529557202015640_2186901980643138973_n.jpg" alt="Clysma posando no King Classic"/>
+      <div class="conq-cap"><span class="conq-cap-title">King Classic — Palco</span><span class="conq-cap-sub">Classic Physique · Pose</span></div>
+    </div>
+    <div class="conq-cell">
+      <img src="clysma_560244709_18528792097015640_473328240849833474_n.jpg" alt="Clysma com troféu Overall"/>
+      <div class="conq-cap"><span class="conq-cap-title">Troféu Overall</span><span class="conq-cap-sub">King Classic RO · 2025</span></div>
+    </div>
+    <div class="conq-cell">
+      <img src="clysma_571728725_18534698575015640_9137564122575260775_n.jpg" alt="Evolução de Clysma nas competições"/>
+      <div class="conq-cap"><span class="conq-cap-title">Evolução nas Competições</span><span class="conq-cap-sub">NPC · Antes × Agora</span></div>
+    </div>
+    <div class="conq-cell">
+      <img src="clysma_584386981_18539897797015640_9202383288859227848_n.jpg" alt="Clysma NPC intensidade máxima"/>
+      <div class="conq-cap"><span class="conq-cap-title">Intensidade Máxima</span><span class="conq-cap-sub">NPC · Competição Regional</span></div>
+    </div>
+  </div>
+  <!-- CTA após conquistas -->
+  <div class="conq-cta inner reveal">
+    <p>Esses resultados não vieram do acaso. Vieram de <strong>método, consistência e o treinamento certo.</strong> O mesmo que eu aplico nos meus alunos todo dia.</p>
+    <a href="https://wa.link/g5za6g" target="_blank" class="btn-primary">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Quero treinar com campeão
+    </a>
+  </div>
+</section>
+
+<!-- ══ TRANSFORMAÇÕES ══ -->
+<section id="transformacoes" class="sec">
+  <div class="inner">
+    <div class="trans-head reveal">
+      <span class="eyebrow">Resultados reais · #TEAMCLYSMA</span>
+      <h2 class="h2">ANTES &amp; <span class="outline">DEPOIS</span></h2>
+      <p class="desc">Não são modelos. São pessoas normais que decidiram parar de esperar e entraram no #TEAMCLYSMA. Esse resultado pode ser seu também.</p>
+    </div>
+    <div class="trans-bento reveal">
+      <div class="tb"><img src="clysma_485836891_18492160111015640_1583613654834197581_n.jpg" alt="Transformação de aluna"/><div class="tb-label"><span class="tb-tag">TRANSFORMAÇÃO</span></div></div>
+      <div class="tb"><img src="clysma_472498833_18477429640015640_354304985016504067_n.jpg" alt="Resultado de aluna"/><div class="tb-label"><span class="tb-tag">RESULTADO</span></div></div>
+      <div class="tb"><img src="clysma_625647775_18552460720015640_3771014728645620651_n.jpg" alt="Antes e depois"/><div class="tb-label"><span class="tb-tag">ANTES × DEPOIS</span></div></div>
+      <div class="tb"><img src="clysma_542264557_18521372191015640_3250615221175890704_n.jpg" alt="Resultado #TEAMCLYSMA"/><div class="tb-label"><span class="tb-tag">#TEAMCLYSMA</span></div></div>
+      <div class="tb"><img src="clysma_569205030_18532997800015640_8767868127180320578_n.jpg" alt="3 anos de evolução"/><div class="tb-label"><span class="tb-tag">3 ANOS</span></div></div>
+      <div class="tb"><img src="clysma_643558015_18564882793015640_817862900299894009_n.jpg" alt="Método campeão"/><div class="tb-label"><span class="tb-tag">MÉTODO CAMPEÃO</span></div></div>
+    </div>
+    <div class="trans-cta-wrap reveal">
+      <div class="trans-cta-text">
+        <p>Você poderia ser o próximo</p>
+        <h3>QUAL VERSÃO DE VOCÊ VAI APARECER NO PRÓXIMO ANTES &amp; DEPOIS?</h3>
+      </div>
+      <a href="https://wa.link/g5za6g" target="_blank" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Quero minha transformação
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── URGENCY STRIP ── -->
+<div class="urgency">
+  <div class="urgency-inner reveal">
+    <span class="urgency-label">Vagas abertas agora · Online e Presencial</span>
+    <h2 class="urgency-title">CADA MÊS QUE PASSA SEM MÉTODO<br>É UM MÊS DE <em>RESULTADO PERDIDO.</em></h2>
+    <p class="urgency-body">Você não precisa de mais força de vontade — você precisa de um plano feito por quem sabe onde quer te levar. Entre pro #TEAMCLYSMA hoje.</p>
+    <div class="urgency-btns">
+      <a href="https://wa.link/g5za6g" target="_blank" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Garantir minha vaga agora
+      </a>
+      <a href="https://www.instagram.com/clysma/" target="_blank" class="btn-ghost">Ver o @clysma no Instagram →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTATO ══ -->
+<section id="contato">
+  <div class="contato-bg"></div>
+  <div class="contato-inner">
+    <div class="contato-grid">
+      <div class="contato-left reveal">
+        <span class="eyebrow">Vamos começar</span>
+        <h2 class="h2">FALE COM O<br><span class="g">CLYSMA</span></h2>
+        <p>Sem enrolação. Me chama agora, conta seu objetivo e eu te mostro o caminho mais direto até o resultado que você quer — com o método de quem já chegou lá.</p>
+        <div class="contact-btns">
+          <a href="https://wa.link/g5za6g" target="_blank" class="btn-wa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <a href="https://www.instagram.com/clysma/" target="_blank" class="btn-ig">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            Instagram
+          </a>
+        </div>
+        <div class="contact-details">
+          <!-- WhatsApp -->
+          <a href="https://wa.link/g5za6g" target="_blank" class="cd cd-link cd-wa">
+            <div class="cd-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <div><span class="cd-lbl">WhatsApp</span><span class="cd-val">Falar agora →</span></div>
+          </a>
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/clysma/" target="_blank" class="cd cd-link cd-ig">
+            <div class="cd-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="url(#ig-grad)"><defs><linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f77737"/><stop offset="50%" stop-color="#fd1d1d"/><stop offset="100%" stop-color="#833ab4"/></linearGradient></defs><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </div>
+            <div><span class="cd-lbl">Instagram · Verificado</span><span class="cd-val">@clysma →</span></div>
+          </a>
+          <!-- Localização -->
+          <div class="cd">
+            <div class="cd-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#C8A84B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div><span class="cd-lbl">Localização</span><span class="cd-val">Rio Branco, Acre</span></div>
+          </div>
+          <!-- Time -->
+          <div class="cd">
+            <div class="cd-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#C8A84B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div><span class="cd-lbl">Time</span><span class="cd-val">#TEAMCLYSMA</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="contato-right reveal">
+        <p class="pull-quote">TREINO COM QUEM <em>JÁ CHEGOU</em> LÁ — E SABE O CAMINHO DE VOLTA.</p>
+        <span class="pull-attr">— Clysma · Campeão Overall Classic Physique 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-logo">CLYSMA<em> PERSONAL</em></div>
+  <small>© 2025 Clysma Personal · Rio Branco, Acre · Todos os direitos reservados</small>
+  <div class="ft-socials">
+    <a href="https://www.instagram.com/clysma/" target="_blank">Instagram</a>
+    <a href="https://wa.link/g5za6g" target="_blank">WhatsApp</a>
+    <a href="https://www.threads.com/@clysma" target="_blank">Threads</a>
+  </div>
+</footer>
+
+<script>
+  /* cursor */
+  const cursor=document.getElementById('cursor');
+  document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';});
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cursor.classList.add('expand'));
+    el.addEventListener('mouseleave',()=>cursor.classList.remove('expand'));
+  });
+
+  /* nav scroll */
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60),{passive:true});
+
+  /* hamburger */
+  const hamburger=document.getElementById('hamburger');
+  const navDrawer=document.getElementById('navDrawer');
+  const drawerClose=document.getElementById('drawerClose');
+  function openDrawer(){hamburger.classList.add('open');navDrawer.classList.add('open');document.body.style.overflow='hidden';}
+  function closeDrawer(){hamburger.classList.remove('open');navDrawer.classList.remove('open');document.body.style.overflow='';}
+  hamburger.addEventListener('click',()=>navDrawer.classList.contains('open')?closeDrawer():openDrawer());
+  drawerClose.addEventListener('click',closeDrawer);
+  navDrawer.addEventListener('click',e=>{if(e.target===navDrawer)closeDrawer();});
+
+  /* reveal on scroll */
+  const revealObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target);}});
+  },{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3*.08)+'s';revealObs.observe(el);});
+
+  /* counters */
+  const countObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const el=e.target,end=parseInt(el.dataset.count);
+      const isSmall=end<=50;
+      const suffix=isSmall?'K+':'+';
+      let cur=0;const step=Math.max(1,Math.ceil(end/60));
+      const t=setInterval(()=>{cur=Math.min(cur+step,end);el.textContent=cur+suffix;if(cur>=end)clearInterval(t);},20);
+      countObs.unobserve(el);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(el=>countObs.observe(el));
+</script>
+</body>
+</html>
